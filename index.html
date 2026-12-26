@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUWOP STORE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050807;color:#f5fff3;font-family:Arial,sans-serif}
+#app{position:relative;isolation:isolate;min-height:100vh;overflow:hidden}
+.neon{color:#b5ff55;text-shadow:0 0 7px #a5ff37,0 0 20px #74d92c}
+.brand{font-weight:1000;letter-spacing:-.06em;line-height:.95;text-align:center}
+.brand-main{font-size:clamp(38px,9vw,66px)}.brand-sub{font-size:clamp(27px,6vw,43px);letter-spacing:.08em}
+.tag{font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:#b5ff55;font-weight:900}
+.content{position:relative;z-index:2;max-width:576px;margin:auto;padding:0 12px 24px}
+#rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.money{position:absolute;top:-70px;z-index:1;display:flex;align-items:center;justify-content:center;width:30px;height:52px;border:1px solid #c1ff69;border-radius:4px;background:linear-gradient(145deg,#355c20,#152b12 55%,#263e17);color:#c6ff78;font-size:24px;font-weight:900;text-shadow:0 0 9px #aaff55;box-shadow:0 0 13px #9cff5c70,inset 0 0 8px #c6ff7835;opacity:0;pointer-events:none;animation:fall linear infinite}
+.money:after{content:"";position:absolute;inset:4px;border:1px solid #b5ff5570;border-radius:2px}
+@keyframes fall{0%{transform:translate3d(0,-50px,0) rotate(-35deg);opacity:0}10%{opacity:.9}50%{transform:translate3d(24px,45vh,0) rotate(175deg);opacity:.85}90%{opacity:.75}100%{transform:translate3d(-18px,105vh,0) rotate(390deg);opacity:0}}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 0 20px}
+.logo{display:flex;gap:8px;align-items:center}.logo-mark{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:#b5ff55;color:#244512;font-weight:900}
+button{cursor:pointer;font:inherit}.outline{border:1px solid #aaff55;border-radius:30px;padding:8px 15px;color:#caff8c;background:transparent;font-size:8px;font-weight:900}
+.hero{text-align:center;padding:12px 0 28px}.hero p{font-size:10px;font-weight:900;line-height:1.35}.sub{font-size:8px;color:#d1d5d0;margin-top:8px}
+.cta{background:linear-gradient(90deg,#c1ff6b,#8ce43b);color:#244512;font-weight:1000;border:0;border-radius:30px;padding:12px 22px;font-size:9px;letter-spacing:.06em;box-shadow:0 0 18px #9aff4240;margin-top:20px}
+.meta{display:flex;justify-content:center;gap:12px;margin-top:20px;color:#d1d5d0;font-size:7px;letter-spacing:.16em}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:12px}.section-head h2{font-size:18px;margin:4px 0 0}
+nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-block:1px solid #394139;margin-bottom:12px}
+.tab{font-size:8px;letter-spacing:.08em;color:#c0c9bd;white-space:nowrap;padding:10px 0;border:0;border-bottom:1px solid transparent;background:none}
+.tab.active{color:#b5ff55;border-color:#b5ff55}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.product{background:linear-gradient(160deg,#17241a,#090e0b);border:1px solid #39433a;border-radius:9px;overflow:hidden}
+.art{height:94px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#25452a,#101b13 55%,#0a100c);font-size:43px}
+.details{padding:9px}.product-name{font-size:11px;font-weight:800}.buyrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.price{font-size:11px;color:#b5ff55;font-weight:900}.add{width:26px;height:26px;border-radius:50%;border:0;background:#aaff4e;color:#17300a;font-weight:900;font-size:17px}
+.panel{background:linear-gradient(145deg,#172219,#080d0a);border:1px solid #38433a;border-radius:12px;text-align:center;margin:12px 0;padding:18px}
+.panel h3{font-size:20px;margin:8px 0;color:#fff}.panel p{font-size:9px;color:#d1d5d0}
+footer{text-align:center;padding:12px 0 20px}
+#cart{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:flex-end;justify-content:center}
+#cart.open{display:flex}.cart-box{width:100%;max-width:480px;background:#101810;border:1px solid #53634b;border-radius:18px 18px 0 0;padding:20px;max-height:80vh;overflow:auto;color:#f5fff3}
+
+.promo-bar{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;min-height:31px;padding:6px 10px;background:#b5ff55;color:#102008;font-size:9px;font-weight:1000;letter-spacing:.08em;text-align:center}
+.promo-bar .promo-sep{opacity:.55}
+#promo-countdown{font-variant-numeric:tabular-nums;letter-spacing:.12em}
+.product{overflow:hidden}
+.product-open{display:block;width:100%;padding:0;text-align:left;border:0;background:transparent;color:inherit}
+.product-open .details{padding:9px}
+.product-hint{margin-top:4px;color:#8e9b89;font-size:7px;letter-spacing:.12em}
+.view-link{font-size:8px;color:#c5ff76;font-weight:900}
+.product-detail{display:none;margin:14px 0 18px;padding:14px;border:1px solid #9de94d;border-radius:12px;background:linear-gradient(145deg,#172219,#080d0a)}
+.product-detail.open{display:block}
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:start;margin-top:12px}
+.detail-photo{min-height:180px;border:1px dashed #66745f;border-radius:9px;display:grid;place-items:center;background:#0b100c;color:#8b9b84;text-align:center;font-size:9px;padding:10px}
+.detail-photo .art-placeholder{width:58px;height:48px;font-size:25px;margin:0 auto 8px}
+.detail-copy h3{margin:2px 0 8px;font-size:20px;color:#fff}
+.detail-copy p{font-size:10px;line-height:1.55;color:#d1d5d0}
+.detail-price{color:#b5ff55;font-size:16px;font-weight:900;margin:8px 0}
+.back-link{border:1px solid #60715a;background:transparent;color:#eaffdf;border-radius:20px;padding:8px 12px;font-size:8px;font-weight:900}
+@media(max-width:390px){.detail-layout{grid-template-columns:1fr}.detail-photo{min-height:145px}}
+
+</style>
+</head>
+<body>
+<div id="app">
+<div class="promo-bar"><span>-20 %</span><span class="promo-sep">•</span><span>OFFRE 72H</span><span id="promo-countdown">72:00:00</span><span class="promo-sep">•</span><span>LIVRAISON OFFERTE DÈS 150 €</span></div>
+<div id="rain" aria-hidden="true"></div>
+<div class="content">
+<header><div class="logo"><div class="logo-mark">₣</div><div><div style="font-size:12px;font-weight:900">FAUSSAIRE BOT</div><div class="tag" style="font-size:7px">DEPUIS 2022</div></div></div><button id="open-cart" class="outline">+ PANIER <span id="count">0</span></button></header>
+<section class="hero">
+<div class="tag" style="margin-bottom:12px">MUWOP ORIGINALS</div>
+<div class="brand neon brand-main">MUWOP</div><div class="brand neon brand-sub" style="margin-top:5px">STORE.</div>
+<p style="margin-top:16px">APPRENDS À CONTOURNER<br>LE SYSTÈME.</p>
+<div class="sub">La qualité Napolitaine. Depuis 2022.</div>
+<button id="discover" class="cta">DÉCOUVRIR LA COLLECTION ›</button>
+<div class="meta"><span>STYLE</span><span>•</span><span>EXCLUSIVITÉ</span><span>•</span><span>MUWOP</span></div>
+</section>
+<section id="collection">
+<div class="section-head"><div><div class="tag">COLLECTION ACCESSOIRES</div><h2>LES FEUILLES.</h2></div><div class="tag">3 ARTICLES</div></div>
+<nav aria-label="Collections">
+<button class="tab active" data-filter="all">TOUT</button>
+<button class="tab" data-filter="feuilles">LES FEUILLES</button>
+</nav>
+<div class="section-kicker">DROP 001 / MUWOP STORE</div>
+<div id="products" class="grid">
+<article class="product" data-category="feuilles" data-product="les-100">
+<button class="product-open" data-open-product="les-100" aria-label="Voir LES 100">
+<div class="art"><div class="art-placeholder">＋</div></div>
+<div class="details"><div class="product-name">LES 100</div><div class="product-hint">AJOUTE TA PHOTO</div><div class="buyrow"><span class="price">Prix à définir</span><span class="view-link">VOIR ›</span></div></div>
+</button>
+</article>
+<article class="product" data-category="feuilles" data-product="les-50">
+<button class="product-open" data-open-product="les-50" aria-label="Voir LES 50">
+<div class="art"><div class="art-placeholder">＋</div></div>
+<div class="details"><div class="product-name">LES 50</div><div class="product-hint">AJOUTE TA PHOTO</div><div class="buyrow"><span class="price">Prix à définir</span><span class="view-link">VOIR ›</span></div></div>
+</button>
+</article>
+<article class="product" data-category="feuilles" data-product="les-20">
+<button class="product-open" data-open-product="les-20" aria-label="Voir LES 20">
+<div class="art"><div class="art-placeholder">＋</div></div>
+<div class="details"><div class="product-name">LES 20</div><div class="product-hint">AJOUTE TA PHOTO</div><div class="buyrow"><span class="price">Prix à définir</span><span class="view-link">VOIR ›</span></div></div>
+</button>
+</article>
+</div>
+<div id="detail-les-100" class="product-detail">
+<button class="back-link" data-back>← RETOUR AUX ARTICLES</button>
+<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 100</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="detail-actions"><button class="cta" disabled>AJOUTER AU PANIER</button></div></div></div>
+</div>
+<div id="detail-les-50" class="product-detail">
+<button class="back-link" data-back>← RETOUR AUX ARTICLES</button>
+<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 50</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="detail-actions"><button class="cta" disabled>AJOUTER AU PANIER</button></div></div></div>
+</div>
+<div id="detail-les-20" class="product-detail">
+<button class="back-link" data-back>← RETOUR AUX ARTICLES</button>
+<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 20</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="detail-actions"><button class="cta" disabled>AJOUTER AU PANIER</button></div></div></div>
+</div>
+</section>
+<section class="panel"><div class="tag">MUWOP EXCLUSIVE</div><h3>MUWOP MAFIA</h3><p>UV. STYLO. Machine. ✅.</p><div class="neon" style="margin-top:12px">✦ &nbsp; € &nbsp; ✦</div></section>
+<footer><div class="tag">MUWOP STORE</div><p style="font-size:8px;color:#d1d5d0;margin:6px 0 12px">UNE COLLECTION. UNE SIGNATURE.</p><button id="footer-cart" class="outline">♡ VOIR MON PANIER (<span id="count2">0</span>)</button></footer>
+</div>
+<div id="cart"><div class="cart-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3>MON PANIER.</h3><button id="close-cart" class="outline">FERMER ×</button></div><div id="cart-items" style="font-size:13px;color:#d1d5d0">Ton panier est vide pour le moment.</div><div style="border-top:1px solid #394139;margin-top:15px;padding-top:15px;display:flex;justify-content:space-between;font-weight:900">TOTAL <span id="total" class="neon">0,00 €</span></div><p style="font-size:9px;color:#d1d5d0;margin-top:12px">Aperçu de démonstration — aucune commande ni aucun paiement n'est effectué.</p></div></div>
+</div>
+<script>
+(()=>{
+const app=document.getElementById('app'),rain=document.getElementById('rain');
+for(let i=0;i<22;i++){let n=document.createElement('span');n.className='money';n.textContent='€';n.style.left=Math.random()*96+'%';n.style.animationDuration=7+Math.random()*9+'s';n.style.animationDelay=-Math.random()*15+'s';n.style.width=23+Math.random()*12+'px';n.style.height=42+Math.random()*17+'px';n.style.fontSize=20+Math.random()*8+'px';rain.appendChild(n)}
+const cart=[],$=id=>document.getElementById(id),panel=$('cart');
+function render(){let q=cart.reduce((s,p)=>s+p.qty,0);$('count').textContent=q;$('count2').textContent=q;$('cart-items').innerHTML=cart.length?cart.map((p,i)=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #293329"><span>${p.name} × ${p.qty}</span><span>${(p.price*p.qty).toFixed(2).replace('.',',')} € <button data-remove="${i}" style="color:#b5ff55;background:none;border:0">−</button></span></div>`).join(''):'Ton panier est vide pour le moment.';$('total').textContent=cart.reduce((s,p)=>s+p.price*p.qty,0).toFixed(2).replace('.',',')+' €'}
+app.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{let p=cart.find(x=>x.name===b.dataset.add);if(p)p.qty++;else cart.push({name:b.dataset.add,price:+b.dataset.price,qty:1});render();b.textContent='✓';setTimeout(()=>b.textContent='+',650)}));
+$('cart-items').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(b){let i=+b.dataset.remove;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);render()}});
+const open=()=>panel.classList.add('open'),close=()=>panel.classList.remove('open');
+$('open-cart').onclick=open;$('footer-cart').onclick=open;$('close-cart').onclick=close;panel.onclick=e=>{if(e.target===panel)close()};
+$('discover').onclick=()=>$('collection').scrollIntoView({behavior:'smooth'});
+app.querySelectorAll('[data-filter]').forEach(t=>t.onclick=()=>{app.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));t.classList.add('active');app.querySelectorAll('.product').forEach(p=>p.style.display=t.dataset.filter==='all'||p.dataset.category===t.dataset.filter?'':'none')});
+
+const promoEndKey='muwop_promo_end_v1';
+let promoEnd=Number(localStorage.getItem(promoEndKey));
+if(!promoEnd || !Number.isFinite(promoEnd) || promoEnd<Date.now()){
+  promoEnd=Date.now()+72*60*60*1000;
+  localStorage.setItem(promoEndKey,String(promoEnd));
+}
+function updatePromo(){
+  const left=Math.max(0,promoEnd-Date.now());
+  const h=Math.floor(left/3600000),m=Math.floor((left%3600000)/60000),s=Math.floor((left%60000)/1000);
+  const el=$('promo-countdown');
+  if(el) el.textContent=left>0?[h,m,s].map(v=>String(v).padStart(2,'0')).join(':'):'TERMINÉE';
+}
+updatePromo();setInterval(updatePromo,1000);
+function showDetail(id){
+  $('products').style.display='none';
+  app.querySelectorAll('.product-detail').forEach(x=>x.classList.remove('open'));
+  const detail=$('detail-'+id);if(detail)detail.classList.add('open');
+  detail?.scrollIntoView({behavior:'smooth',block:'start'});
+}
+app.querySelectorAll('[data-open-product]').forEach(b=>b.addEventListener('click',()=>showDetail(b.dataset.openProduct)));
+app.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{
+  app.querySelectorAll('.product-detail').forEach(x=>x.classList.remove('open'));
+  $('products').style.display='grid';
+  $('collection').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+
+render();
+})();
+</script>
+</body></html>
