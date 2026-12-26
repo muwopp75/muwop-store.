@@ -56,6 +56,38 @@ footer{text-align:center;padding:12px 0 20px}
 .back-link{border:1px solid #60715a;background:transparent;color:#eaffdf;border-radius:20px;padding:8px 12px;font-size:8px;font-weight:900}
 @media(max-width:390px){.detail-layout{grid-template-columns:1fr}.detail-photo{min-height:145px}}
 
+
+/* MUWOP checkout — même palette et même ambiance */
+#checkout{position:fixed;inset:0;z-index:40;background:#000d;display:none;align-items:flex-end;justify-content:center}
+#checkout.open{display:flex}
+.checkout-box{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:linear-gradient(145deg,#172219,#080d0a);border:1px solid #91d94c;border-radius:18px 18px 0 0;padding:19px;color:#f5fff3;box-shadow:0 0 35px #9aff4220}
+.checkout-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.checkout-box h3{margin:5px 0 12px;font-size:20px}
+.checkout-note{font-size:9px;color:#c5d0c0;line-height:1.55}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.checkout-field{display:flex;flex-direction:column;gap:5px;margin:9px 0}
+.checkout-field.full{grid-column:1/-1}
+.checkout-field label{font-size:8px;letter-spacing:.1em;color:#b5ff55;font-weight:900}
+.checkout-field input,.checkout-field select{width:100%;min-height:39px;border:1px solid #465641;border-radius:7px;background:#090f0b;color:#f5fff3;padding:9px;font:inherit;font-size:11px;outline:none}
+.checkout-field input:focus,.checkout-field select:focus{border-color:#b5ff55;box-shadow:0 0 10px #b5ff5530}
+.delivery-banner{margin:12px 0;padding:11px;border:1px solid #91d94c;border-radius:9px;background:#b5ff550d;color:#d9ffc0;font-size:10px;line-height:1.5}
+.crypto-list{display:grid;gap:8px;margin:10px 0}
+.crypto-card{border:1px solid #39483a;border-radius:9px;background:#0a100c;padding:10px;text-align:left}
+.crypto-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.crypto-name{font-size:11px;font-weight:900;color:#eaffdf}
+.crypto-icon{display:inline-block;font-size:20px;animation:cryptoFloat 2s ease-in-out infinite}
+.crypto-address{font-size:8px;line-height:1.5;color:#c3d0be;overflow-wrap:anywhere;user-select:all}
+.copy-address{margin-top:7px;border:1px solid #9de94d;border-radius:18px;background:transparent;color:#caff8c;padding:6px 10px;font-size:8px;font-weight:900}
+@keyframes cryptoFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-4px) rotate(5deg)}}
+.mr-wordmark{display:inline-flex;align-items:center;gap:7px;color:#fff;font-size:13px;font-weight:1000;letter-spacing:-.04em}
+.mr-mark{display:inline-block;color:#b5ff55;text-shadow:0 0 9px #b5ff55;animation:mrPulse 1.8s ease-in-out infinite}
+@keyframes mrPulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.18);opacity:1}}
+#order-status{display:none;margin-top:12px;padding:14px;border:1px solid #9de94d;border-radius:10px;background:#b5ff550d}
+#order-status.show{display:block}
+.status-title{font-size:14px;font-weight:1000;color:#b5ff55}
+.status-copy{font-size:10px;color:#d1d5d0;line-height:1.6;margin-top:7px}
+@media(max-width:390px){.checkout-grid{grid-template-columns:1fr}.checkout-field.full{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -115,8 +147,50 @@ footer{text-align:center;padding:12px 0 20px}
 <section class="panel"><div class="tag">MUWOP EXCLUSIVE</div><h3>MUWOP MAFIA</h3><p>UV. STYLO. Machine. ✅.</p><div class="neon" style="margin-top:12px">✦ &nbsp; € &nbsp; ✦</div></section>
 <footer><div class="tag">MUWOP STORE</div><p style="font-size:8px;color:#d1d5d0;margin:6px 0 12px">UNE COLLECTION. UNE SIGNATURE.</p><button id="footer-cart" class="outline">♡ VOIR MON PANIER (<span id="count2">0</span>)</button></footer>
 </div>
-<div id="cart"><div class="cart-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3>MON PANIER.</h3><button id="close-cart" class="outline">FERMER ×</button></div><div id="cart-items" style="font-size:13px;color:#d1d5d0">Ton panier est vide pour le moment.</div><div style="border-top:1px solid #394139;margin-top:15px;padding-top:15px;display:flex;justify-content:space-between;font-weight:900">TOTAL <span id="total" class="neon">0,00 €</span></div><p style="font-size:9px;color:#d1d5d0;margin-top:12px">Aperçu de démonstration — aucune commande ni aucun paiement n'est effectué.</p></div></div>
+<div id="cart"><div class="cart-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3>MON PANIER.</h3><button id="close-cart" class="outline">FERMER ×</button></div><div id="cart-items" style="font-size:13px;color:#d1d5d0">Ton panier est vide pour le moment.</div><div style="border-top:1px solid #394139;margin-top:15px;padding-top:15px;display:flex;justify-content:space-between;font-weight:900">TOTAL <span id="total" class="neon">0,00 €</span></div><p style="font-size:9px;color:#d1d5d0;margin-top:12px">Interface front-end : aucune commande n'est transmise et aucun paiement n'est vérifié sans backend connecté.</p></div></div>
 </div>
+
+<div id="checkout" aria-hidden="true">
+  <div class="checkout-box">
+    <div class="checkout-head">
+      <div><div class="tag">MUWOP SECURE CHECKOUT</div><h3>FINALISER MA COMMANDE.</h3></div>
+      <button id="close-checkout" class="outline" type="button">FERMER ×</button>
+    </div>
+    <p class="checkout-note">Renseigne les informations nécessaires à la préparation de ta commande.</p>
+    <form id="order-form">
+      <div class="checkout-grid">
+        <div class="checkout-field full"><label for="tg-pseudo">PSEUDO TELEGRAM</label><input id="tg-pseudo" name="telegram" placeholder="@pseudo" required maxlength="64"></div>
+        <div class="checkout-field"><label for="first-name">PRÉNOM</label><input id="first-name" name="firstName" autocomplete="given-name" required maxlength="80"></div>
+        <div class="checkout-field"><label for="last-name">NOM</label><input id="last-name" name="lastName" autocomplete="family-name" required maxlength="80"></div>
+        <div class="checkout-field full"><label for="email">ADRESSE E-MAIL</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="toi@exemple.fr"></div>
+        <div class="checkout-field full">
+          <label><span class="mr-wordmark"><span class="mr-mark">✦</span> MONDIAL RELAY</span> — POINT RELAIS</label>
+          <input id="relay-name" name="relayName" placeholder="Nom du point relais" required maxlength="120">
+        </div>
+        <div class="checkout-field full"><label for="relay-address">ADRESSE DU POINT RELAIS</label><input id="relay-address" name="relayAddress" placeholder="Rue et numéro" required maxlength="180"></div>
+        <div class="checkout-field"><label for="relay-postcode">CODE POSTAL</label><input id="relay-postcode" name="relayPostcode" inputmode="numeric" placeholder="59000" required maxlength="12"></div>
+        <div class="checkout-field"><label for="relay-city">VILLE</label><input id="relay-city" name="relayCity" placeholder="Ville" required maxlength="100"></div>
+      </div>
+      <div class="delivery-banner"><strong>EXPÉDITION & LIVRAISON</strong><br>Expédition prévue dans les 24 h suivant la vérification effective du paiement. Livraison estimée entre <strong>3 et 5 jours ouvrés</strong> après expédition. Délais indicatifs, à confirmer selon le transporteur.</div>
+      <div class="tag">CHOISIR UN RÉSEAU DE PAIEMENT</div>
+      <div class="crypto-list">
+        <div class="crypto-card"><div class="crypto-top"><span class="crypto-name"><span class="crypto-icon">₿</span> BITCOIN (BTC)</span></div><div class="crypto-address">bc1q0tuptwhecnc87skzy9uuceetqtppunuxsujnv2</div><button class="copy-address" type="button" data-copy="bc1q0tuptwhecnc87skzy9uuceetqtppunuxsujnv2">COPIER L'ADRESSE</button></div>
+        <div class="crypto-card"><div class="crypto-top"><span class="crypto-name"><span class="crypto-icon">◆</span> ETHEREUM (ETH / ERC20)</span></div><div class="crypto-address">0xFb7DC10ADCeD141696b1c9210BDeE6E3Ac941FF8</div><button class="copy-address" type="button" data-copy="0xFb7DC10ADCeD141696b1c9210BDeE6E3Ac941FF8">COPIER L'ADRESSE</button></div>
+        <div class="crypto-card"><div class="crypto-top"><span class="crypto-name"><span class="crypto-icon">◎</span> TRON (TRC20)</span></div><div class="crypto-address">TReXg5MtTgqYfKXALGkStauiYfWUMYfiC6</div><button class="copy-address" type="button" data-copy="TReXg5MtTgqYfKXALGkStauiYfWUMYfiC6">COPIER L'ADRESSE</button></div>
+        <div class="crypto-card"><div class="crypto-top"><span class="crypto-name"><span class="crypto-icon">◆</span> USDT (ERC20)</span></div><div class="crypto-address">0xFb7DC10ADCeD141696b1c9210BDeE6E3Ac941FF8</div><button class="copy-address" type="button" data-copy="0xFb7DC10ADCeD141696b1c9210BDeE6E3Ac941FF8">COPIER L'ADRESSE</button></div>
+      </div>
+      <p class="checkout-note">Choisis le réseau correspondant exactement à ton portefeuille. Une adresse ou un réseau incorrect peut entraîner une perte irréversible des fonds. Vérifie également le montant dû avant tout transfert.</p>
+      <div class="checkout-field"><label for="tx-hash">IDENTIFIANT DE TRANSACTION (FACULTATIF)</label><input id="tx-hash" name="txHash" placeholder="Hash / TXID de la transaction"></div>
+      <label class="checkout-note" style="display:flex;gap:8px;align-items:flex-start;margin:12px 0"><input id="privacy-consent" type="checkbox" required style="margin-top:1px"> J'accepte que mes coordonnées soient utilisées pour traiter ma commande et organiser la livraison.</label>
+      <button class="cta" type="submit" style="width:100%">ENREGISTRER MA DEMANDE ›</button>
+    </form>
+    <div id="order-status" role="status" aria-live="polite">
+      <div class="status-title">DEMANDE PRÉPARÉE — EN ATTENTE DE VÉRIFICATION</div>
+      <div class="status-copy">Cette page ne peut pas vérifier une transaction ni transmettre ta commande au bot : aucun paiement n'est confirmé ici. Le délai annoncé pour la vérification est de 1 heure maximum, sous réserve du traitement réel par le vendeur. L'expédition est prévue dans les 24 h suivant la vérification effective du paiement. Livraison estimée : 3 à 5 jours ouvrés après expédition.</div>
+    </div>
+  </div>
+</div>
+
 <script>
 (()=>{
 const app=document.getElementById('app'),rain=document.getElementById('rain');
@@ -155,6 +229,30 @@ app.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{
   $('products').style.display='grid';
   $('collection').scrollIntoView({behavior:'smooth',block:'start'});
 }));
+
+
+const checkout=$('checkout');
+const openCheckout=()=>{checkout.classList.add('open');checkout.setAttribute('aria-hidden','false')};
+const closeCheckout=()=>{checkout.classList.remove('open');checkout.setAttribute('aria-hidden','true')};
+$('close-checkout').addEventListener('click',closeCheckout);
+checkout.addEventListener('click',e=>{if(e.target===checkout)closeCheckout()});
+const continueBtn=document.createElement('button');
+continueBtn.type='button';continueBtn.className='cta';continueBtn.style.width='100%';
+continueBtn.textContent='COORDONNÉES & PAIEMENT ›';
+continueBtn.addEventListener('click',openCheckout);
+$('cart-items').parentElement.appendChild(continueBtn);
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const value=btn.dataset.copy;
+  try{await navigator.clipboard.writeText(value);btn.textContent='ADRESSE COPIÉE ✓'}
+  catch(e){btn.textContent='SÉLECTIONNE L’ADRESSE';}
+  setTimeout(()=>btn.textContent="COPIER L'ADRESSE",1600);
+}));
+$('order-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!e.currentTarget.reportValidity())return;
+  $('order-status').classList.add('show');
+  $('order-status').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
 
 render();
 })();
