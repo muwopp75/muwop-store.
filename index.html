@@ -33,7 +33,7 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
 .price{font-size:11px;color:#b5ff55;font-weight:900}.add{width:26px;height:26px;border-radius:50%;border:0;background:#aaff4e;color:#17300a;font-weight:900;font-size:17px}
 .panel{background:linear-gradient(145deg,#172219,#080d0a);border:1px solid #38433a;border-radius:12px;text-align:center;margin:12px 0;padding:18px}
 .panel h3{font-size:20px;margin:8px 0;color:#fff}.panel p{font-size:9px;color:#d1d5d0}
-footer{text-align:center;padding:12px 0 20px}
+.variant-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.variant-field{display:flex;flex-direction:column;gap:6px;color:#b5ff55;font-size:8px;font-weight:900;letter-spacing:.1em}.variant-field select{width:100%;padding:11px 9px;border:1px solid #53634b;border-radius:9px;background:#0b120c;color:#f5fff3;font:inherit;font-size:11px;outline:none}.variant-note{grid-column:1/-1;color:#9da99a;font-size:8px;margin:0}footer{text-align:center;padding:12px 0 20px}
 #cart{position:fixed;inset:0;background:#000b;z-index:20;display:none;align-items:flex-end;justify-content:center}
 #cart.open{display:flex}.cart-box{width:100%;max-width:480px;background:#101810;border:1px solid #53634b;border-radius:18px 18px 0 0;padding:20px;max-height:80vh;overflow:auto;color:#f5fff3}
 
@@ -117,37 +117,40 @@ footer{text-align:center;padding:12px 0 20px}
 <div class="art"><div class="art-placeholder">＋</div></div>
 <div class="details"><div class="product-name">LES 100</div><div class="product-hint">AJOUTE TA PHOTO</div><div class="buyrow"><span class="price">Prix à définir</span><span class="view-link">VOIR ›</span></div></div>
 </button>
+<div style="padding:0 9px 10px"><button class="cta" data-add="LES 100" data-price="0" type="button" style="width:100%;margin-top:0;padding:9px 12px">AJOUTER AU PANIER +</button></div>
 </article>
 <article class="product" data-category="feuilles" data-product="les-50">
 <button class="product-open" data-open-product="les-50" aria-label="Voir LES 50">
 <div class="art"><div class="art-placeholder">＋</div></div>
 <div class="details"><div class="product-name">LES 50</div><div class="product-hint">AJOUTE TA PHOTO</div><div class="buyrow"><span class="price">Prix à définir</span><span class="view-link">VOIR ›</span></div></div>
 </button>
+<div style="padding:0 9px 10px"><button class="cta" data-add="LES 50" data-price="0" type="button" style="width:100%;margin-top:0;padding:9px 12px">AJOUTER AU PANIER +</button></div>
 </article>
 <article class="product" data-category="feuilles" data-product="les-20">
 <button class="product-open" data-open-product="les-20" aria-label="Voir LES 20">
 <div class="art"><div class="art-placeholder">＋</div></div>
 <div class="details"><div class="product-name">LES 20</div><div class="product-hint">AJOUTE TA PHOTO</div><div class="buyrow"><span class="price">Prix à définir</span><span class="view-link">VOIR ›</span></div></div>
 </button>
+<div style="padding:0 9px 10px"><button class="cta" data-add="LES 20" data-price="0" type="button" style="width:100%;margin-top:0;padding:9px 12px">AJOUTER AU PANIER +</button></div>
 </article>
 </div>
 <div id="detail-les-100" class="product-detail">
 <button class="back-link" data-back>← RETOUR AUX ARTICLES</button>
-<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 100</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="detail-actions"><button class="cta" disabled>AJOUTER AU PANIER</button></div></div></div>
+<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 100</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="variant-options" data-variants="LES 100"><label class="variant-field">QUANTITÉ<select class="variant-size"><option value="">CHOISIR UNE QUANTITÉ</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="variant-field">ANCIENNETÉ<select class="variant-color"><option value="">CHOISIR UNE ANCIENNETÉ</option><option>Noir</option><option>Blanc</option><option>Vert</option></select></label><p class="variant-note">Options et tarifs personnalisables pour ce produit.</p></div><div class="detail-actions"><button class="cta" data-add="LES 100" data-price="0" type="button">AJOUTER AU PANIER</button></div></div></div>
 </div>
 <div id="detail-les-50" class="product-detail">
 <button class="back-link" data-back>← RETOUR AUX ARTICLES</button>
-<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 50</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="detail-actions"><button class="cta" disabled>AJOUTER AU PANIER</button></div></div></div>
+<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 50</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="variant-options" data-variants="LES 50"><label class="variant-field">QUANTITÉ<select class="variant-size"><option value="">CHOISIR UNE QUANTITÉ</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="variant-field">ANCIENNETÉ<select class="variant-color"><option value="">CHOISIR UNE ANCIENNETÉ</option><option>Noir</option><option>Blanc</option><option>Vert</option></select></label><p class="variant-note">Options et tarifs personnalisables pour ce produit.</p></div><div class="detail-actions"><button class="cta" data-add="LES 50" data-price="0" type="button">AJOUTER AU PANIER</button></div></div></div>
 </div>
 <div id="detail-les-20" class="product-detail">
 <button class="back-link" data-back>← RETOUR AUX ARTICLES</button>
-<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 20</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="detail-actions"><button class="cta" disabled>AJOUTER AU PANIER</button></div></div></div>
+<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 20</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="variant-options" data-variants="LES 20"><label class="variant-field">QUANTITÉ<select class="variant-size"><option value="">CHOISIR UNE QUANTITÉ</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="variant-field">ANCIENNETÉ<select class="variant-color"><option value="">CHOISIR UNE ANCIENNETÉ</option><option>Noir</option><option>Blanc</option><option>Vert</option></select></label><p class="variant-note">Options et tarifs personnalisables pour ce produit.</p></div><div class="detail-actions"><button class="cta" data-add="LES 20" data-price="0" type="button">AJOUTER AU PANIER</button></div></div></div>
 </div>
 </section>
 <section class="panel"><div class="tag">MUWOP EXCLUSIVE</div><h3>MUWOP MAFIA</h3><p>UV. STYLO. Machine. ✅.</p><div class="neon" style="margin-top:12px">✦ &nbsp; € &nbsp; ✦</div></section>
 <footer><div class="tag">MUWOP STORE</div><p style="font-size:8px;color:#d1d5d0;margin:6px 0 12px">UNE COLLECTION. UNE SIGNATURE.</p><button id="footer-cart" class="outline">♡ VOIR MON PANIER (<span id="count2">0</span>)</button></footer>
 </div>
-<div id="cart"><div class="cart-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3>MON PANIER.</h3><button id="close-cart" class="outline">FERMER ×</button></div><div id="cart-items" style="font-size:13px;color:#d1d5d0">Ton panier est vide pour le moment.</div><div style="border-top:1px solid #394139;margin-top:15px;padding-top:15px;display:flex;justify-content:space-between;font-weight:900">TOTAL <span id="total" class="neon">0,00 €</span></div><p style="font-size:9px;color:#d1d5d0;margin-top:12px">Interface front-end : aucune commande n'est transmise et aucun paiement n'est vérifié sans backend connecté.</p></div></div>
+<div id="cart"><div class="cart-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3>MON PANIER.</h3><button id="close-cart" class="outline">FERMER ×</button></div><div id="cart-items" style="font-size:13px;color:#d1d5d0">Ton panier est vide pour le moment.</div><div style="border-top:1px solid #394139;margin-top:15px;padding-top:15px;display:flex;justify-content:space-between;font-weight:900">TOTAL <span id="total" class="neon">0,00 €</span></div><p style="font-size:9px;color:#d1d5d0;margin-top:12px">Prix des articles à configurer : le panier fonctionne en démonstration à 0,00 €. Aucune commande n'est transmise et aucun paiement n'est vérifié sans backend connecté.</p></div></div>
 </div>
 
 <div id="checkout" aria-hidden="true">
@@ -195,9 +198,25 @@ footer{text-align:center;padding:12px 0 20px}
 (()=>{
 const app=document.getElementById('app'),rain=document.getElementById('rain');
 for(let i=0;i<22;i++){let n=document.createElement('span');n.className='money';n.textContent='€';n.style.left=Math.random()*96+'%';n.style.animationDuration=7+Math.random()*9+'s';n.style.animationDelay=-Math.random()*15+'s';n.style.width=23+Math.random()*12+'px';n.style.height=42+Math.random()*17+'px';n.style.fontSize=20+Math.random()*8+'px';rain.appendChild(n)}
+// Variantes par produit : les tarifs seront renseignés lors de la configuration ADMIN.
+const productVariants={
+  'LES 100':{sizes:['S','M','L','XL'],colors:['Noir','Blanc','Vert'],prices:{}},
+  'LES 50':{sizes:['S','M','L','XL'],colors:['Noir','Blanc','Vert'],prices:{}},
+  'LES 20':{sizes:['S','M','L','XL'],colors:['Noir','Blanc','Vert'],prices:{}}
+};
 const cart=[],$=id=>document.getElementById(id),panel=$('cart');
-function render(){let q=cart.reduce((s,p)=>s+p.qty,0);$('count').textContent=q;$('count2').textContent=q;$('cart-items').innerHTML=cart.length?cart.map((p,i)=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #293329"><span>${p.name} × ${p.qty}</span><span>${(p.price*p.qty).toFixed(2).replace('.',',')} € <button data-remove="${i}" style="color:#b5ff55;background:none;border:0">−</button></span></div>`).join(''):'Ton panier est vide pour le moment.';$('total').textContent=cart.reduce((s,p)=>s+p.price*p.qty,0).toFixed(2).replace('.',',')+' €'}
-app.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{let p=cart.find(x=>x.name===b.dataset.add);if(p)p.qty++;else cart.push({name:b.dataset.add,price:+b.dataset.price,qty:1});render();b.textContent='✓';setTimeout(()=>b.textContent='+',650)}));
+function render(){let q=cart.reduce((s,p)=>s+p.qty,0);$('count').textContent=q;$('count2').textContent=q;$('cart-items').innerHTML=cart.length?cart.map((p,i)=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #293329"><span>${p.name}${p.variant?`<small style="display:block;color:#9da99a;font-size:10px">${p.variant}</small>`:""} × ${p.qty}</span><span>${(p.price*p.qty).toFixed(2).replace('.',',')} € <button data-remove="${i}" style="color:#b5ff55;background:none;border:0">−</button></span></div>`).join(''):'Ton panier est vide pour le moment.';$('total').textContent=cart.reduce((s,p)=>s+p.price*p.qty,0).toFixed(2).replace('.',',')+' €'}
+app.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{
+  const detail=b.closest('.product-detail');
+  if(!detail){showDetail(b.dataset.add.toLowerCase().replaceAll(' ','-'));return}
+  const size=detail.querySelector('.variant-size')?.value||'';
+  const color=detail.querySelector('.variant-color')?.value||'';
+  if(!size||!color){alert('Choisis une quantité et une ancienneté avant de continuer.');return}
+  const name=b.dataset.add,variant=`${size} / ${color}`;
+  const p=cart.find(x=>x.name===name&&x.variant===variant);
+  if(p)p.qty++;else cart.push({name,variant,price:+b.dataset.price,qty:1});
+  render();b.textContent='✓ AJOUTÉ';setTimeout(()=>b.textContent='AJOUTER AU PANIER',900)
+}));
 $('cart-items').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(b){let i=+b.dataset.remove;cart[i].qty--;if(cart[i].qty<=0)cart.splice(i,1);render()}});
 const open=()=>panel.classList.add('open'),close=()=>panel.classList.remove('open');
 $('open-cart').onclick=open;$('footer-cart').onclick=open;$('close-cart').onclick=close;panel.onclick=e=>{if(e.target===panel)close()};
