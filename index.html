@@ -200,7 +200,40 @@ const app=document.getElementById('app'),rain=document.getElementById('rain');
 for(let i=0;i<22;i++){let n=document.createElement('span');n.className='money';n.textContent='€';n.style.left=Math.random()*96+'%';n.style.animationDuration=7+Math.random()*9+'s';n.style.animationDelay=-Math.random()*15+'s';n.style.width=23+Math.random()*12+'px';n.style.height=42+Math.random()*17+'px';n.style.fontSize=20+Math.random()*8+'px';rain.appendChild(n)}
 // Options, tarifs et photos chargés depuis products-config.json.
 const cart=[],$=id=>document.getElementById(id),panel=$('cart');
-let productConfig={};
+// Configuration de secours : les menus restent utilisables même si le JSON ne charge pas.
+let productConfig={
+  'LES 100':{
+    quantites:['500','1000','1500'],
+    'millésime':['2002','2019'],
+    prices:{
+      '500||2002':200,'500||2019':250,
+      '1000||2002':400,'1000||2019':450,
+      '1500||2002':600,'1500||2019':650
+    },
+    images:{'2002':'les-100-2002.jpeg','2019':'les-100-2019.jpeg'}
+  },
+  'LES 50':{
+    quantites:['600','1200','1800','2500','4500'],
+    'millésime':['2002','2017'],
+    prices:{
+      '600||2002':220,'600||2017':250,
+      '1200||2002':410,'1200||2017':450,
+      '1800||2002':720,'1800||2017':750,
+      '2500||2002':980,'2500||2017':1000,
+      '4500||2002':1700,'4500||2017':1750
+    },
+    images:{'2002':'les-50-2002.jpeg','2017':'les-50-2017.jpeg'}
+  },
+  'LES 20':{
+    quantites:['220','400','600','1000','2000'],
+    'millésime':['2017'],
+    prices:{
+      '220||2017':100,'400||2017':180,'600||2017':270,
+      '1000||2017':450,'2000||2017':800
+    },
+    images:{'principal':'les-20.jpeg','2017':'les-20.jpeg'}
+  }
+};
 const productIds={'LES 100':'les-100','LES 50':'les-50','LES 20':'les-20'};
 function yearsFor(settings){
   return settings?.['millésime']||settings?.millésimes||settings?.anciennetes||[];
@@ -251,32 +284,34 @@ function updateProductPrice(name,detail){
   if(note) note.textContent=Number.isFinite(price)?'Tarif pour cette combinaison.':'Choisis une quantité et un millésime pour afficher le prix.';
 }
 async function loadProductConfig(){
-  app.querySelectorAll('.variant-options[data-variants]').forEach(block=>{
-    const size=block.querySelector('.variant-size'), age=block.querySelector('.variant-color');
-    if(size) size.innerHTML='<option value="">CHOISIR UNE QUANTITÉ</option>';
-    if(age) age.innerHTML='<option value="">CHOISIR UN MILLÉSIME</option>';
-  });
   try{
     const response=await fetch('./products-config.json?cache='+Date.now(),{cache:'no-store'});
     if(!response.ok) throw new Error('Impossible de charger products-config.json');
     const data=await response.json();
-    productConfig=data.products||{};
-    app.querySelectorAll('.variant-options[data-variants]').forEach(block=>{
-      const name=block.dataset.variants, settings=productConfig[name];
-      const size=block.querySelector('.variant-size'), age=block.querySelector('.variant-color');
-      if(!settings) throw new Error('Configuration absente pour '+name);
-      (settings.quantites||[]).forEach(value=>size.add(new Option(String(value),String(value))));
-      yearsFor(settings).forEach(value=>age.add(new Option(String(value),String(value))));
-      const detail=block.closest('.product-detail');
-      const refresh=()=>{updateProductPrice(name,detail);setImage(detail.querySelector('.detail-photo'),imageFor(name,age.value||yearsFor(settings)[0]),name+' '+(age.value||''));};
-      size.addEventListener('change',refresh); age.addEventListener('change',refresh);
-      refresh();
-    });
-    refreshProductImages();
+    // Les données du fichier JSON remplacent les valeurs de secours produit par produit.
+    if(data && data.products){
+      Object.entries(data.products).forEach(([name,settings])=>{
+        productConfig[name]={...(productConfig[name]||{}),...settings,
+          images:{...(productConfig[name]?.images||{}),...(settings.images||{})}};
+      });
+    }
   }catch(error){
-    console.error(error);
-    app.querySelectorAll('.variant-note').forEach(note=>note.textContent='Erreur de chargement. Vérifie que products-config.json est dans le même dossier que index.html.');
+    console.warn('Configuration JSON indisponible : utilisation des valeurs intégrées.',error);
   }
+  app.querySelectorAll('.variant-options[data-variants]').forEach(block=>{
+    const name=block.dataset.variants, settings=productConfig[name]||{};
+    const size=block.querySelector('.variant-size'), age=block.querySelector('.variant-color');
+    if(!size||!age)return;
+    size.innerHTML='<option value="">CHOISIR UNE QUANTITÉ</option>';
+    age.innerHTML='<option value="">CHOISIR UN MILLÉSIME</option>';
+    (settings.quantites||[]).forEach(value=>size.add(new Option(String(value),String(value))));
+    yearsFor(settings).forEach(value=>age.add(new Option(String(value),String(value))));
+    const detail=block.closest('.product-detail');
+    const refresh=()=>{updateProductPrice(name,detail);setImage(detail.querySelector('.detail-photo'),imageFor(name,age.value||yearsFor(settings)[0]),name+' '+(age.value||''));};
+    size.addEventListener('change',refresh); age.addEventListener('change',refresh);
+    refresh();
+  });
+  refreshProductImages();
 }
 loadProductConfig();
 function render(){let q=cart.reduce((s,p)=>s+p.qty,0);$('count').textContent=q;$('count2').textContent=q;$('cart-items').innerHTML=cart.length?cart.map((p,i)=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #293329"><span>${p.name}${p.variant?`<small style="display:block;color:#9da99a;font-size:10px">${p.variant}</small>`:""} × ${p.qty}</span><span>${(p.price*p.qty).toFixed(2).replace('.',',')} € <button data-remove="${i}" style="color:#b5ff55;background:none;border:0">−</button></span></div>`).join(''):'Ton panier est vide pour le moment.';$('total').textContent=cart.reduce((s,p)=>s+p.price*p.qty,0).toFixed(2).replace('.',',')+' €'}
