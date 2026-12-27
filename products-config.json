@@ -9,6 +9,10 @@
       "millésime": [
         "2013",
         "2017"
+        "images": {
+  "2002": "images/les-100-2002.jpeg",
+  "2019": "images/les-100-2019.jpeg"
+},
       ],
       "prices": {
         "500||Noir": 200,
@@ -33,6 +37,10 @@
       "millésime": [
         "2013",
         "2017"
+        "images": {
+  "2002": "images/les-50-2002.jpeg",
+  "2017": "images/les-50-2017.jpeg"
+},
       ],
       "prices": {
         "600||2013": 220,
@@ -57,6 +65,9 @@
       ],
       "millésime": [
         "2017"
+        "images": {
+  "principal": "images/les-20.jpeg"
+},
       ],
       "prices": {
         "200||2017": 100,
