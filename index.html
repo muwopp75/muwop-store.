@@ -29,7 +29,7 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .product{background:linear-gradient(160deg,#17241a,#090e0b);border:1px solid #39433a;border-radius:9px;overflow:hidden}
 .art{height:94px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#25452a,#101b13 55%,#0a100c);font-size:43px}.art img{width:100%;height:100%;object-fit:contain;display:block}
-.details{padding:9px}.product-name{font-size:11px;font-weight:800}.buyrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.details{padding:9px;background:linear-gradient(160deg,#17241a 0%,#090e0b 100%);border-top:1px solid #39433a;position:relative;z-index:1}.product-name{font-size:11px;font-weight:800;color:#f5fff3;text-shadow:0 1px 5px #000}.buyrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
 .price{font-size:11px;color:#b5ff55;font-weight:900}.add{width:26px;height:26px;border-radius:50%;border:0;background:#aaff4e;color:#17300a;font-weight:900;font-size:17px}
 .panel{background:linear-gradient(145deg,#172219,#080d0a);border:1px solid #38433a;border-radius:12px;text-align:center;margin:12px 0;padding:18px}
 .panel h3{font-size:20px;margin:8px 0;color:#fff}.panel p{font-size:9px;color:#d1d5d0}
@@ -193,6 +193,7 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
         <div class="checkout-field"><label for="first-name">PRÉNOM</label><input id="first-name" name="firstName" autocomplete="given-name" required maxlength="80"></div>
         <div class="checkout-field"><label for="last-name">NOM</label><input id="last-name" name="lastName" autocomplete="family-name" required maxlength="80"></div>
         <div class="checkout-field full"><label for="email">ADRESSE E-MAIL</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="toi@exemple.fr"></div>
+        <div class="checkout-field full"><label for="phone">N°</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24" placeholder="06 12 34 56 78"></div>
         <div class="checkout-field full">
           <label><span class="mr-wordmark"><span class="mr-mark">✦</span> MONDIAL RELAY</span> — POINT RELAIS</label>
           <input id="relay-name" name="relayName" placeholder="Nom du point relais" required maxlength="120">
