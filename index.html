@@ -91,7 +91,7 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
 .checkout-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .checkout-box h3{margin:5px 0 12px;font-size:20px}
 .checkout-note{font-size:9px;color:#c5d0c0;line-height:1.55}
-.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.prepaid-details[hidden]{display:none}.prepaid-details{margin-bottom:10px}.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .checkout-field{display:flex;flex-direction:column;gap:5px;margin:9px 0}
 .checkout-field.full{grid-column:1/-1}
 .checkout-field label{font-size:8px;letter-spacing:.1em;color:#b5ff55;font-weight:900}
@@ -188,13 +188,13 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
     </div>
     <p class="checkout-note">Renseigne les informations nécessaires à la préparation de ta commande.</p>
     <form id="order-form">
-      <div id="prepaid-customer-fields" hidden>
-        <div class="checkout-grid">
+      <div class="prepaid-details" id="prepaid-details" hidden>
+      <div class="checkout-grid">
         <div class="checkout-field full"><label for="tg-pseudo">PSEUDO TELEGRAM</label><input id="tg-pseudo" name="telegram" placeholder="@pseudo" required maxlength="64"></div>
         <div class="checkout-field"><label for="first-name">PRÉNOM</label><input id="first-name" name="firstName" autocomplete="given-name" required maxlength="80"></div>
         <div class="checkout-field"><label for="last-name">NOM</label><input id="last-name" name="lastName" autocomplete="family-name" required maxlength="80"></div>
         <div class="checkout-field full"><label for="email">ADRESSE E-MAIL</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="toi@exemple.fr"></div>
-        <div class="checkout-field full"><label for="phone">N°</label><input id="phone" name="phone" type="text" inputmode="text" autocomplete="off" required maxlength="40" placeholder="Ton numéro / identifiant"></div>
+        <div class="checkout-field full"><label for="phone">N°</label><input id="phone" name="phone" type="text" autocomplete="tel" inputmode="text" required maxlength="40" placeholder="06 12 34 56 78"></div>
         <div class="checkout-field full">
           <label><span class="mr-wordmark"><span class="mr-mark">✦</span> MONDIAL RELAY</span> — POINT RELAIS</label>
           <input id="relay-name" name="relayName" placeholder="Nom du point relais" required maxlength="120">
@@ -202,9 +202,9 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
         <div class="checkout-field full"><label for="relay-address">ADRESSE DU POINT RELAIS</label><input id="relay-address" name="relayAddress" placeholder="Rue et numéro" required maxlength="180"></div>
         <div class="checkout-field"><label for="relay-postcode">CODE POSTAL</label><input id="relay-postcode" name="relayPostcode" inputmode="numeric" placeholder="59000" required maxlength="12"></div>
         <div class="checkout-field"><label for="relay-city">VILLE</label><input id="relay-city" name="relayCity" placeholder="Ville" required maxlength="100"></div>
-        </div>
       </div>
-<strong>EXPÉDITION & LIVRAISON</strong><br>Expédition prévue dans les 24 h suivant la vérification effective du paiement. Livraison estimée entre <strong>3 et 5 jours ouvrés</strong> après expédition. Délais indicatifs, à confirmer selon le transporteur.</div>
+      <div class="delivery-banner"><strong>EXPÉDITION & LIVRAISON</strong><br>Expédition prévue dans les 24 h suivant la vérification effective du paiement. Livraison estimée entre <strong>3 et 5 jours ouvrés</strong> après expédition. Délais indicatifs, à confirmer selon le transporteur.</div>
+      </div>
       <section class="prepaid-section" aria-labelledby="prepaid-title">
         <div class="new-ribbon">NOUVEAU !</div>
         <h4 class="prepaid-title" id="prepaid-title">PAIEMENTS PAR COUPON</h4>
@@ -428,19 +428,14 @@ $('cart-items').parentElement.appendChild(continueBtn);
 
 const prepaidInputs=document.querySelectorAll('input[name="paymentMethod"]');
 const prepaidHelp=$('prepaid-help');
-const prepaidCustomerFields=$('prepaid-customer-fields');
-const prepaidFieldControls=prepaidCustomerFields.querySelectorAll('input,select,textarea');
-function updatePrepaidFields(){
-  const prepaidSelected=[...prepaidInputs].some(input=>input.checked);
-  prepaidCustomerFields.hidden=!prepaidSelected;
-  prepaidFieldControls.forEach(field=>{
-    field.required=prepaidSelected;
-  });
-}
-updatePrepaidFields();
+const prepaidDetails=$('prepaid-details');
+const prepaidDetailFields=prepaidDetails?.querySelectorAll('input,select,textarea')||[];
 prepaidInputs.forEach(input=>input.addEventListener('change',()=>{
-  updatePrepaidFields();
   document.querySelectorAll('.prepaid-option').forEach(card=>card.classList.toggle('selected',card.querySelector('input')?.checked===true));
+  if(prepaidDetails){
+    prepaidDetails.hidden=false;
+    prepaidDetailFields.forEach(field=>field.required=true);
+  }
   prepaidHelp?.classList.add('show');
 }));
 
