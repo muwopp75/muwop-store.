@@ -57,6 +57,33 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
 @media(max-width:390px){.detail-layout{grid-template-columns:1fr}.detail-photo{min-height:145px}}
 
 
+
+/* Nouveaux moyens de paiement — intégration dans la DA MUWOP */
+.prepaid-section{margin:14px 0 16px}
+.new-ribbon{display:inline-flex;align-items:center;gap:6px;margin:0 0 9px;padding:5px 9px;border:1px solid #b5ff55;border-radius:20px;background:#b5ff5515;color:#caff8c;font-size:8px;font-weight:1000;letter-spacing:.16em;box-shadow:0 0 13px #9aff4230;animation:newGlow 2.2s ease-in-out infinite}
+.new-ribbon:before{content:"";width:6px;height:6px;border-radius:50%;background:#b5ff55;box-shadow:0 0 8px #b5ff55}
+.prepaid-title{font-size:10px;font-weight:1000;letter-spacing:.13em;color:#eaffdf;margin:0 0 8px}
+.prepaid-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.prepaid-option{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:10px 5px;border:1px solid #39483a;border-radius:9px;background:linear-gradient(145deg,#101a12,#080d0a);color:#f5fff3;cursor:pointer;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.prepaid-option:hover{transform:translateY(-3px);border-color:#9de94d;box-shadow:0 7px 18px #9aff421c}
+.prepaid-option.selected{border-color:#b5ff55;background:linear-gradient(145deg,#1c2a19,#0b120c);box-shadow:0 0 0 1px #b5ff5533,0 0 18px #9aff4224}
+.prepaid-option input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.prepaid-wordmark{display:flex;align-items:center;justify-content:center;min-height:27px;font-weight:1000;line-height:1;text-align:center;transition:transform .25s ease;filter:drop-shadow(0 0 7px #ffffff18)}
+.prepaid-option:hover .prepaid-wordmark{transform:scale(1.07)}
+.prepaid-wordmark.pcs{font-size:23px;letter-spacing:-.08em;color:#ffcf32;font-style:italic}
+.prepaid-wordmark.paysafe{font-size:11px;letter-spacing:-.04em;color:#f4f4f4}
+.prepaid-wordmark.paysafe b{color:#ef3c42}
+.prepaid-wordmark.neosurf{font-size:17px;letter-spacing:-.07em;color:#ff9b37;font-style:italic}
+.prepaid-caption{font-size:7px;color:#aab7a5;letter-spacing:.08em;text-align:center}
+.prepaid-help{display:none;margin:9px 0 0;padding:10px;border:1px solid #52634a;border-radius:8px;background:#b5ff550b;color:#d7e5d0;font-size:9px;line-height:1.55}
+.prepaid-help.show{display:block;animation:helpIn .25s ease both}
+.payment-divider{display:flex;align-items:center;gap:9px;margin:16px 0 8px;color:#b5ff55;font-size:8px;font-weight:1000;letter-spacing:.15em}
+.payment-divider:after{content:"";height:1px;flex:1;background:#39483a}
+@keyframes newGlow{0%,100%{box-shadow:0 0 7px #9aff421c}50%{box-shadow:0 0 15px #9aff4255}}
+@keyframes helpIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){.prepaid-list{gap:5px}.prepaid-option{min-height:78px;padding:8px 3px}.prepaid-wordmark.paysafe{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.new-ribbon,.prepaid-option,.prepaid-wordmark,.prepaid-help{animation:none!important;transition:none!important}}
+
 /* MUWOP checkout — même palette et même ambiance */
 #checkout{position:fixed;inset:0;z-index:40;background:#000d;display:none;align-items:flex-end;justify-content:center}
 #checkout.open{display:flex}
@@ -175,7 +202,32 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
         <div class="checkout-field"><label for="relay-city">VILLE</label><input id="relay-city" name="relayCity" placeholder="Ville" required maxlength="100"></div>
       </div>
       <div class="delivery-banner"><strong>EXPÉDITION & LIVRAISON</strong><br>Expédition prévue dans les 24 h suivant la vérification effective du paiement. Livraison estimée entre <strong>3 et 5 jours ouvrés</strong> après expédition. Délais indicatifs, à confirmer selon le transporteur.</div>
-      <div class="tag">CHOISIR UN RÉSEAU DE PAIEMENT</div>
+      <section class="prepaid-section" aria-labelledby="prepaid-title">
+        <div class="new-ribbon">NOUVEAU !</div>
+        <h4 class="prepaid-title" id="prepaid-title">PAIEMENTS PAR COUPON</h4>
+        <div class="prepaid-list" role="radiogroup" aria-label="Choisir un moyen de paiement prépayé">
+          <label class="prepaid-option">
+            <input type="radio" name="paymentMethod" value="pcs">
+            <span class="prepaid-wordmark pcs" aria-hidden="true">PCS</span>
+            <span class="prepaid-caption">COUPON PCS</span>
+          </label>
+          <label class="prepaid-option">
+            <input type="radio" name="paymentMethod" value="paysafecard">
+            <span class="prepaid-wordmark paysafe" aria-hidden="true">paysafe<b>card</b></span>
+            <span class="prepaid-caption">PAYSafecard</span>
+          </label>
+          <label class="prepaid-option">
+            <input type="radio" name="paymentMethod" value="neosurf">
+            <span class="prepaid-wordmark neosurf" aria-hidden="true">neosurf</span>
+            <span class="prepaid-caption">TICKET NEOSURF</span>
+          </label>
+        </div>
+        <div class="prepaid-help" id="prepaid-help" role="status" aria-live="polite">
+          Moyen sélectionné. Le règlement par coupon devra être activé via une solution marchand autorisée. Ne saisis et ne transmets jamais le code secret/PIN d'un coupon dans cette page.
+        </div>
+      </section>
+      <div class="payment-divider">OU PAYER EN CRYPTOMONNAIE</div>
+      <div class="tag">MOYENS DE PAIEMENT DISPONIBLES</div>
       <div class="crypto-list">
         <div class="crypto-card"><div class="crypto-top"><span class="crypto-name"><span class="crypto-icon">₿</span> BITCOIN (BTC)</span></div><div class="crypto-address">bc1q0tuptwhecnc87skzy9uuceetqtppunuxsujnv2</div><button class="copy-address" type="button" data-copy="bc1q0tuptwhecnc87skzy9uuceetqtppunuxsujnv2">COPIER L'ADRESSE</button></div>
         <div class="crypto-card"><div class="crypto-top"><span class="crypto-name"><span class="crypto-icon">◆</span> ETHEREUM (ETH / ERC20)</span></div><div class="crypto-address">0xFb7DC10ADCeD141696b1c9210BDeE6E3Ac941FF8</div><button class="copy-address" type="button" data-copy="0xFb7DC10ADCeD141696b1c9210BDeE6E3Ac941FF8">COPIER L'ADRESSE</button></div>
@@ -370,6 +422,14 @@ continueBtn.type='button';continueBtn.className='cta';continueBtn.style.width='1
 continueBtn.textContent='COORDONNÉES & PAIEMENT ›';
 continueBtn.addEventListener('click',openCheckout);
 $('cart-items').parentElement.appendChild(continueBtn);
+
+const prepaidInputs=document.querySelectorAll('input[name="paymentMethod"]');
+const prepaidHelp=$('prepaid-help');
+prepaidInputs.forEach(input=>input.addEventListener('change',()=>{
+  document.querySelectorAll('.prepaid-option').forEach(card=>card.classList.toggle('selected',card.querySelector('input')?.checked===true));
+  prepaidHelp?.classList.add('show');
+}));
+
 document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
   const value=btn.dataset.copy;
   try{await navigator.clipboard.writeText(value);btn.textContent='ADRESSE COPIÉE ✓'}
