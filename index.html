@@ -28,7 +28,7 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
 .tab.active{color:#b5ff55;border-color:#b5ff55}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .product{background:linear-gradient(160deg,#17241a,#090e0b);border:1px solid #39433a;border-radius:9px;overflow:hidden}
-.art{height:94px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#25452a,#101b13 55%,#0a100c);font-size:43px}
+.art{height:94px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#25452a,#101b13 55%,#0a100c);font-size:43px}.art img{width:100%;height:100%;object-fit:contain;display:block}
 .details{padding:9px}.product-name{font-size:11px;font-weight:800}.buyrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
 .price{font-size:11px;color:#b5ff55;font-weight:900}.add{width:26px;height:26px;border-radius:50%;border:0;background:#aaff4e;color:#17300a;font-weight:900;font-size:17px}
 .panel{background:linear-gradient(145deg,#172219,#080d0a);border:1px solid #38433a;border-radius:12px;text-align:center;margin:12px 0;padding:18px}
@@ -49,7 +49,7 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
 .product-detail.open{display:block}
 .detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:start;margin-top:12px}
 .detail-photo{min-height:180px;border:1px dashed #66745f;border-radius:9px;display:grid;place-items:center;background:#0b100c;color:#8b9b84;text-align:center;font-size:9px;padding:10px}
-.detail-photo .art-placeholder{width:58px;height:48px;font-size:25px;margin:0 auto 8px}
+.detail-photo .art-placeholder{width:58px;height:48px;font-size:25px;margin:0 auto 8px}.detail-photo img{width:100%;max-height:300px;object-fit:contain;display:block;border-radius:8px}
 .detail-copy h3{margin:2px 0 8px;font-size:20px;color:#fff}
 .detail-copy p{font-size:10px;line-height:1.55;color:#d1d5d0}
 .detail-price{color:#b5ff55;font-size:16px;font-weight:900;margin:8px 0}
@@ -136,15 +136,15 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
 </div>
 <div id="detail-les-100" class="product-detail">
 <button class="back-link" data-back>← RETOUR AUX ARTICLES</button>
-<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 100</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="variant-options" data-variants="LES 100"><label class="variant-field">QUANTITÉ<select class="variant-size"><option value="">CHOISIR UNE QUANTITÉ</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="variant-field">ANCIENNETÉ<select class="variant-color"><option value="">CHOISIR UNE ANCIENNETÉ</option><option>Noir</option><option>Blanc</option><option>Vert</option></select></label><p class="variant-note">Options et tarifs personnalisables pour ce produit.</p></div><div class="detail-actions"><button class="cta" data-add="LES 100" data-price="0" type="button">AJOUTER AU PANIER</button></div></div></div>
+<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 100</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="variant-options" data-variants="LES 100"><label class="variant-field">QUANTITÉ<select class="variant-size"><option value="">CHOISIR UNE QUANTITÉ</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="variant-field">MILLÉSIME<select class="variant-color"><option value="">CHOISIR UN MILLÉSIME</option><option>Noir</option><option>Blanc</option><option>Vert</option></select></label><p class="variant-note">Options et tarifs personnalisables pour ce produit.</p></div><div class="detail-actions"><button class="cta" data-add="LES 100" data-price="0" type="button">AJOUTER AU PANIER</button></div></div></div>
 </div>
 <div id="detail-les-50" class="product-detail">
 <button class="back-link" data-back>← RETOUR AUX ARTICLES</button>
-<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 50</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="variant-options" data-variants="LES 50"><label class="variant-field">QUANTITÉ<select class="variant-size"><option value="">CHOISIR UNE QUANTITÉ</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="variant-field">ANCIENNETÉ<select class="variant-color"><option value="">CHOISIR UNE ANCIENNETÉ</option><option>Noir</option><option>Blanc</option><option>Vert</option></select></label><p class="variant-note">Options et tarifs personnalisables pour ce produit.</p></div><div class="detail-actions"><button class="cta" data-add="LES 50" data-price="0" type="button">AJOUTER AU PANIER</button></div></div></div>
+<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 50</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="variant-options" data-variants="LES 50"><label class="variant-field">QUANTITÉ<select class="variant-size"><option value="">CHOISIR UNE QUANTITÉ</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="variant-field">MILLÉSIME<select class="variant-color"><option value="">CHOISIR UN MILLÉSIME</option><option>Noir</option><option>Blanc</option><option>Vert</option></select></label><p class="variant-note">Options et tarifs personnalisables pour ce produit.</p></div><div class="detail-actions"><button class="cta" data-add="LES 50" data-price="0" type="button">AJOUTER AU PANIER</button></div></div></div>
 </div>
 <div id="detail-les-20" class="product-detail">
 <button class="back-link" data-back>← RETOUR AUX ARTICLES</button>
-<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 20</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="variant-options" data-variants="LES 20"><label class="variant-field">QUANTITÉ<select class="variant-size"><option value="">CHOISIR UNE QUANTITÉ</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="variant-field">ANCIENNETÉ<select class="variant-color"><option value="">CHOISIR UNE ANCIENNETÉ</option><option>Noir</option><option>Blanc</option><option>Vert</option></select></label><p class="variant-note">Options et tarifs personnalisables pour ce produit.</p></div><div class="detail-actions"><button class="cta" data-add="LES 20" data-price="0" type="button">AJOUTER AU PANIER</button></div></div></div>
+<div class="detail-layout"><div class="detail-photo"><div><div class="art-placeholder">＋</div>EMPLACEMENT PHOTO<br>À REMPLIR PAR TOI</div></div><div class="detail-copy"><div class="tag">LES FEUILLES</div><h3>LES 20</h3><div class="detail-price">Prix à définir</div><p>Ajoute ici la description de ton accessoire, ses caractéristiques et les informations utiles avant la mise en vente.</p><div class="variant-options" data-variants="LES 20"><label class="variant-field">QUANTITÉ<select class="variant-size"><option value="">CHOISIR UNE QUANTITÉ</option><option>S</option><option>M</option><option>L</option><option>XL</option></select></label><label class="variant-field">MILLÉSIME<select class="variant-color"><option value="">CHOISIR UN MILLÉSIME</option><option>Noir</option><option>Blanc</option><option>Vert</option></select></label><p class="variant-note">Options et tarifs personnalisables pour ce produit.</p></div><div class="detail-actions"><button class="cta" data-add="LES 20" data-price="0" type="button">AJOUTER AU PANIER</button></div></div></div>
 </div>
 </section>
 <section class="panel"><div class="tag">MUWOP EXCLUSIVE</div><h3>MUWOP MAFIA</h3><p>UV. STYLO. Machine. ✅.</p><div class="neon" style="margin-top:12px">✦ &nbsp; € &nbsp; ✦</div></section>
@@ -198,9 +198,41 @@ nav{display:flex;justify-content:space-between;gap:12px;overflow-x:auto;border-b
 (()=>{
 const app=document.getElementById('app'),rain=document.getElementById('rain');
 for(let i=0;i<22;i++){let n=document.createElement('span');n.className='money';n.textContent='€';n.style.left=Math.random()*96+'%';n.style.animationDuration=7+Math.random()*9+'s';n.style.animationDelay=-Math.random()*15+'s';n.style.width=23+Math.random()*12+'px';n.style.height=42+Math.random()*17+'px';n.style.fontSize=20+Math.random()*8+'px';rain.appendChild(n)}
-// Les options et les tarifs sont chargés depuis products-config.json.
+// Options, tarifs et photos chargés depuis products-config.json.
 const cart=[],$=id=>document.getElementById(id),panel=$('cart');
 let productConfig={};
+const productIds={'LES 100':'les-100','LES 50':'les-50','LES 20':'les-20'};
+function yearsFor(settings){
+  return settings?.['millésime']||settings?.millésimes||settings?.anciennetes||[];
+}
+function imageFor(name,year){
+  const images=productConfig[name]?.images||{};
+  return images[year]||images.principal||Object.values(images)[0]||'';
+}
+function setImage(container,src,alt){
+  if(!container)return;
+  if(!src){
+    container.innerHTML='<div class="art-placeholder">＋</div>PHOTO NON DISPONIBLE';
+    return;
+  }
+  const img=document.createElement('img');
+  img.src=src; img.alt=alt; img.loading='lazy';
+  img.onerror=()=>{container.innerHTML='<div class="art-placeholder">＋</div>PHOTO INTROUVABLE';};
+  container.replaceChildren(img);
+}
+function refreshProductImages(){
+  Object.entries(productIds).forEach(([name,id])=>{
+    const settings=productConfig[name]||{};
+    const firstYear=yearsFor(settings)[0]||'principal';
+    const src=imageFor(name,firstYear);
+    const card=document.querySelector(`[data-product="${id}"] .art`);
+    if(card)setImage(card,src,name+' '+firstYear);
+    const detail=$('detail-'+id);
+    const photo=detail?.querySelector('.detail-photo');
+    const selected=detail?.querySelector('.variant-color')?.value||firstYear;
+    setImage(photo,imageFor(name,selected),name+' '+selected);
+  });
+}
 function updateProductPrice(name,detail){
   const size=detail.querySelector('.variant-size')?.value||'';
   const age=detail.querySelector('.variant-color')?.value||'';
@@ -211,20 +243,18 @@ function updateProductPrice(name,detail){
   if(size && age){
     const prices=productConfig[name]?.prices||{};
     let key=size+'||'+age;
-    // Dans le JSON fourni, LES 20 affiche 220 mais son tarif est enregistré sous 200||2017.
     if(name==='LES 20' && size==='220' && prices['200||'+age]!==undefined) key='200||'+age;
     if(prices[key]!==undefined) price=Number(prices[key]);
   }
   if(button) button.dataset.price=Number.isFinite(price)?String(price):'0';
   if(priceEl) priceEl.textContent=Number.isFinite(price)?'Prix : '+price.toLocaleString('fr-FR')+' €':'Prix à définir';
-  if(note) note.textContent=Number.isFinite(price)?'Tarif pour cette combinaison.':'Choisis une quantité et une ancienneté pour afficher le prix.';
+  if(note) note.textContent=Number.isFinite(price)?'Tarif pour cette combinaison.':'Choisis une quantité et un millésime pour afficher le prix.';
 }
 async function loadProductConfig(){
-  // Retire immédiatement les anciennes valeurs d'exemple S/M/L et Noir/Blanc/Vert.
   app.querySelectorAll('.variant-options[data-variants]').forEach(block=>{
     const size=block.querySelector('.variant-size'), age=block.querySelector('.variant-color');
     if(size) size.innerHTML='<option value="">CHOISIR UNE QUANTITÉ</option>';
-    if(age) age.innerHTML='<option value="">CHOISIR UNE ANCIENNETÉ</option>';
+    if(age) age.innerHTML='<option value="">CHOISIR UN MILLÉSIME</option>';
   });
   try{
     const response=await fetch('./products-config.json?cache='+Date.now(),{cache:'no-store'});
@@ -236,15 +266,16 @@ async function loadProductConfig(){
       const size=block.querySelector('.variant-size'), age=block.querySelector('.variant-color');
       if(!settings) throw new Error('Configuration absente pour '+name);
       (settings.quantites||[]).forEach(value=>size.add(new Option(String(value),String(value))));
-      (settings.anciennetes||[]).forEach(value=>age.add(new Option(String(value),String(value))));
+      yearsFor(settings).forEach(value=>age.add(new Option(String(value),String(value))));
       const detail=block.closest('.product-detail');
-      const refresh=()=>updateProductPrice(name,detail);
+      const refresh=()=>{updateProductPrice(name,detail);setImage(detail.querySelector('.detail-photo'),imageFor(name,age.value||yearsFor(settings)[0]),name+' '+(age.value||''));};
       size.addEventListener('change',refresh); age.addEventListener('change',refresh);
       refresh();
     });
+    refreshProductImages();
   }catch(error){
     console.error(error);
-    app.querySelectorAll('.variant-note').forEach(note=>note.textContent='Erreur de chargement des options. Vérifie que products-config.json est dans le même dossier que index.html.');
+    app.querySelectorAll('.variant-note').forEach(note=>note.textContent='Erreur de chargement. Vérifie que products-config.json est dans le même dossier que index.html.');
   }
 }
 loadProductConfig();
